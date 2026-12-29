@@ -18,9 +18,9 @@ function parseRoute(): Route {
   return { name: "home" };
 }
 
-/** Marca no canto do cabeçalho: o ícone de barras do Nato QAHUB (mesmas cores da identidade). */
+/** Marca no canto do cabeçalho: o símbolo da Castteli, empresa por trás do Nato QAHUB. */
 function BrandMark() {
-  return <img className="brand-mark" src="/icon.svg" alt="" aria-hidden="true" width="28" height="28" />;
+  return <img className="brand-mark" src="/brand/castteli-mark.png" alt="" aria-hidden="true" width="42" height="42" />;
 }
 
 function IconGrid() {
@@ -99,9 +99,15 @@ function Sidebar({ route, collapsed, onToggle }: { route: Route; collapsed: bool
           <UserMenu />
         )}
         {!collapsed && (
-          <small className="side-credit">
-            © {new Date().getFullYear()} <b>Renato Vieira</b>
-          </small>
+          <div className="side-maker">
+            <span className="maker">
+              <span className="maker-label">um produto</span>
+              <img className="maker-logo" src="/brand/castteli-wordmark.png" alt="Castteli Technology" />
+            </span>
+            <small className="side-credit">
+              © {new Date().getFullYear()} <b>Renato Vieira</b>
+            </small>
+          </div>
         )}
       </div>
     </aside>

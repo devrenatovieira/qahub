@@ -3639,11 +3639,32 @@ span[class^="verdict-"] {
 .side-foot {
   margin-top: auto;
 }
-.side-credit {
-  display: block;
+.side-maker {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+.maker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.maker-label {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgb(255 255 255 / 0.4);
+}
+.maker-logo {
+  width: auto;
+  height: 1.5rem;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.side-credit {
+  display: block;
+  margin-top: 0.6rem;
   font-size: 0.72rem;
   letter-spacing: 0.01em;
   color: rgb(255 255 255 / 0.45);
