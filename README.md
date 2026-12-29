@@ -141,5 +141,5 @@ As ferramentas rodam como processos separados, em containers sem modificação. 
 
 ```bash
 pnpm typecheck && pnpm lint && pnpm test
-pnpm qahub analyze fixtures/loja-demo   # aplicação com defeitos propositais
+pnpm qahub analyze /caminho/do/seu/projeto   # analisa um projeto local
 ```
