@@ -114,6 +114,11 @@ function Sidebar({ route, collapsed, onToggle }: { route: Route; collapsed: bool
         ) : (
           <UserMenu />
         )}
+        {!collapsed && (
+          <small className="side-credit">
+            © {new Date().getFullYear()} <b>Renato Vieira</b>
+          </small>
+        )}
       </div>
     </aside>
   );

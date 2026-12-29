@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+/*
+ * QA Hub — central de qualidade e segurança (roda 100% local).
+ * Copyright (c) 2026 Renato Vieira. Licença MIT (ver LICENSE/NOTICE).
+ * Autor: Renato Vieira.
+ */
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";

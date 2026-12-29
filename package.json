@@ -1,6 +1,8 @@
 {
   "name": "qahub",
   "version": "0.1.0",
+  "author": "Renato Vieira",
+  "license": "MIT",
   "private": true,
   "description": "Plataforma integrada de qualidade de software",
   "type": "module",

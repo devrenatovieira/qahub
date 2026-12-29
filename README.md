@@ -143,3 +143,8 @@ As ferramentas rodam como processos separados, em containers sem modificação. 
 pnpm typecheck && pnpm lint && pnpm test
 pnpm qahub analyze /caminho/do/seu/projeto   # analisa um projeto local
 ```
+
+## Autoria e licença
+
+Criado e mantido por **Renato Vieira**.
+Copyright © 2026 Renato Vieira. Distribuído sob a licença [MIT](LICENSE) — o aviso de copyright deve ser mantido em cópias e derivados.
