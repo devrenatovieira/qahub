@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.qahub/
+.impeccable/
+*.log
+.env
+.env.*
+!.env.example

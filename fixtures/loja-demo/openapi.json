@@ -1,0 +1,20 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Loja demo", "version": "1.0.0" },
+  "paths": {
+    "/api/produtos": { "get": {
+      "parameters": [{ "name": "busca", "in": "query", "schema": { "type": "string" } }],
+      "responses": { "200": { "description": "Lista", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Produto" } } } } } }
+    } },
+    "/api/produtos/{id}": { "get": {
+      "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+      "responses": {
+        "200": { "description": "Produto", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Produto" } } } },
+        "404": { "description": "Não encontrado" }
+      }
+    } },
+    "/api/total": { "get": { "responses": { "200": { "description": "Total" } } } }
+  },
+  "components": { "schemas": { "Produto": { "type": "object", "required": ["id", "nome", "preco"], "properties": {
+    "id": { "type": "integer" }, "nome": { "type": "string" }, "preco": { "type": "number" } } } } }
+}

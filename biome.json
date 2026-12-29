@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["**", "!**/dist", "!**/node_modules", "!fixtures", "!rules", "!pnpm-lock.yaml", "!.impeccable"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 160 },
+  "linter": { "enabled": true, "rules": { "style": { "noDescendingSpecificity": "off" } } }
+}

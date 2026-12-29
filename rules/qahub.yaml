@@ -1,0 +1,28 @@
+rules:
+  - id: qahub-sql-concatenado-js
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: A consulta SQL é montada juntando texto com um valor variável. Se o valor vier de fora, permite injeção de SQL. Use parâmetros ($1, ?) no lugar da concatenação.
+    metadata: { title: Consulta SQL montada por concatenação, category: security, confidence: MEDIUM, references: ["https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"] }
+    patterns:
+      - pattern: $DB.$M($Q, ...)
+      - metavariable-regex: { metavariable: $M, regex: '^(query|execute|raw|exec|all|run|\$queryRawUnsafe|\$executeRawUnsafe)$' }
+      - metavariable-pattern:
+          metavariable: $Q
+          patterns:
+            - pattern-either: [{ pattern: $A + $B }, { pattern: "`...${$X}...`" }]
+            - pattern-not: "'...'"
+      - metavariable-regex: { metavariable: $Q, regex: '(?is).*\b(select\s.+\sfrom|insert\s+into|update\s.+\sset|delete\s+from)\b' }
+  - id: qahub-sql-concatenado-python
+    languages: [python]
+    severity: ERROR
+    message: A consulta SQL é montada juntando texto com um valor variável. Se o valor vier de fora, permite injeção de SQL. Passe os valores como parâmetros do execute.
+    metadata: { title: Consulta SQL montada por concatenação, category: security, confidence: MEDIUM, references: ["https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"] }
+    patterns:
+      - pattern: $DB.execute($Q, ...)
+      - metavariable-pattern:
+          metavariable: $Q
+          patterns:
+            - pattern-either: [{ pattern: $A + $B }, { pattern: $A % $B }, { pattern: $A.format(...) }, { pattern: 'f"...{$X}..."' }]
+            - pattern-not: "'...'"
+      - metavariable-regex: { metavariable: $Q, regex: '(?is).*\b(select\s.+\sfrom|insert\s+into|update\s.+\sset|delete\s+from)\b' }
