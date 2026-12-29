@@ -46,7 +46,7 @@ const CATALOG: Pick<Tool, "id" | "label" | "tool" | "doing" | "group" | "layers"
   {
     id: "functional",
     label: "Testa como um analista",
-    tool: "Testador do Zire QA HUB",
+    tool: "Testador do Nato QAHUB",
     doing: "Monta um roteiro, clica nos botões, preenche os formulários e confere cada resultado.",
     group: "app",
     layers: ["ui"],
@@ -128,7 +128,7 @@ const CATALOG: Pick<Tool, "id" | "label" | "tool" | "doing" | "group" | "layers"
   {
     id: "structure",
     label: "Confere a estrutura",
-    tool: "Zire QA HUB",
+    tool: "Nato QAHUB",
     doing: "Confere se há testes, integração contínua, lockfile e documentação.",
     group: "source",
     layers: ["architecture"],

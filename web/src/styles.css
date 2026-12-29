@@ -1,4 +1,4 @@
-/* Zire QA HUB — tokens do Design System IA Lab (tema claro/escuro automático via light-dark). */
+/* Nato QAHUB — tokens do Design System IA Lab (tema claro/escuro automático via light-dark). */
 :root {
   color-scheme: light dark;
 
@@ -166,8 +166,8 @@ pre {
   font-weight: 700;
   color: var(--brand-menta);
 }
-/* O vídeo da Zire é a marca: ocupa o lugar da antiga logo colorida. */
-.brand-video {
+/* O ícone de barras é a marca: ocupa o lugar da antiga logo colorida. */
+.brand-mark {
   width: 42px;
   height: 42px;
   object-fit: cover;
@@ -2080,7 +2080,7 @@ span[class^="verdict-"] {
   }
 }
 @media (max-width: 30rem) {
-  .brand-video {
+  .brand-mark {
     width: 36px;
     height: 36px;
   }
@@ -3306,7 +3306,7 @@ span[class^="verdict-"] {
 }
 
 /* ============================================================
-   Elevação visual v2 — identidade Zire num patamar acima.
+   Elevação visual v2 — identidade Nato QAHUB num patamar acima.
    Regras no fim do arquivo vencem as anteriores de mesma especificidade.
    ============================================================ */
 :focus-visible {
@@ -3531,7 +3531,7 @@ span[class^="verdict-"] {
 }
 
 /* ============================================================
-   Shell v3 — sidebar lateral (cara de ferramenta de engenharia), Zire.
+   Shell v3 — sidebar lateral (cara de ferramenta de engenharia), Nato QAHUB.
    ============================================================ */
 :root {
   --side-w: 15.5rem;

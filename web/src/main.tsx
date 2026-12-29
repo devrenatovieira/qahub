@@ -1,5 +1,5 @@
 import "./styles.css";
-import { StrictMode, useEffect, useRef, useState } from "react";
+import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AuthGate, UserMenu, useUser } from "./Auth.tsx";
 import { Docs } from "./Docs.tsx";
@@ -18,25 +18,9 @@ function parseRoute(): Route {
   return { name: "home" };
 }
 
-/** Marquinha da marca Zire no canto do cabeçalho. O começo do vídeo é um flash branco, então o loop recomeça em 0,4 s. */
-function BrandVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const restart = () => {
-      video.currentTime = 0.4;
-      void video.play();
-    };
-    video.addEventListener("ended", restart);
-    void video.play();
-    return () => video.removeEventListener("ended", restart);
-  }, []);
-  return (
-    // biome-ignore lint/a11y/noAriaHiddenOnFocusable: vídeo decorativo sem controles, não é focável
-    <video ref={ref} className="brand-video" src="/brand/zire.mp4#t=0.4" autoPlay muted playsInline preload="auto" aria-hidden="true" disablePictureInPicture />
-  );
+/** Marca no canto do cabeçalho: o ícone de barras do Nato QAHUB (mesmas cores da identidade). */
+function BrandMark() {
+  return <img className="brand-mark" src="/icon.svg" alt="" aria-hidden="true" width="28" height="28" />;
 }
 
 function IconGrid() {
@@ -80,10 +64,10 @@ function Sidebar({ route, collapsed, onToggle }: { route: Route; collapsed: bool
   return (
     <aside className="sidebar">
       <div className="side-head">
-        <a href="#/" className="brand" aria-label="Zire QA HUB, início">
-          <BrandVideo />
+        <a href="#/" className="brand" aria-label="Nato QAHUB, início">
+          <BrandMark />
           <span className="brand-name">
-            Zire <b>QA HUB</b>
+            Nato <b>QAHUB</b>
           </span>
         </a>
         <button type="button" className="side-toggle" onClick={onToggle} aria-label={collapsed ? "Expandir menu" : "Recolher menu"} aria-expanded={!collapsed}>
